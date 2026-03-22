@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Ahmed Abdelsamed - Senior Android Developer | Kotlin, KMP, Clean Architecture, Jetpack Compose, AI Integration"/>
+  <title>Ahmed Abdelsamed | Senior Android Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg-dark: #050508;
+      --bg-card: #0c0c12;
+      --bg-card-hover: #111118;
+      --accent: #a855f7;
+      --accent-light: #c084fc;
+      --accent-secondary: #06b6d4;
+      --accent-warm: #f59e0b;
+      --accent-glow: rgba(168, 85, 247, 0.35);
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --border: rgba(255, 255, 255, 0.06);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    .bg-mesh {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: 
+        radial-gradient(ellipse 100% 80% at 0% 0%, rgba(168, 85, 247, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse 80% 60% at 100% 20%, rgba(6, 182, 212, 0.08) 0%, transparent 45%),
+        radial-gradient(ellipse 60% 50% at 50% 100%, rgba(245, 158, 11, 0.05) 0%, transparent 50%);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      background: rgba(5, 5, 8, 0.75);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    nav.scrolled {
+      padding: 0.75rem 2rem;
+      box-shadow: 0 4px 40px rgba(0,0,0,0.4);
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent-light);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-light);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 0 4rem;
+      position: relative;
+    }
+
+    .hero-inner {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.08) 0%, rgba(6, 182, 212, 0.04) 100%);
+      border: 1px solid var(--border);
+      padding: 4rem;
+    }
+
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1920&q=60') center/cover;
+      opacity: 0.15;
+      filter: saturate(0.5);
+    }
+
+    .hero-bg-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--bg-dark) 0%, transparent 50%, var(--bg-dark) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-inner { padding: 2rem; }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(168, 85, 247, 0.2);
+      color: var(--accent-light);
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(168, 85, 247, 0.3);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent-light), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 1.35rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      max-width: 480px;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 500px;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-subtitle, .hero-desc { margin-left: auto; margin-right: auto; }
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #7c3aed);
+      color: white;
+      box-shadow: 0 4px 24px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 36px var(--accent-glow);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent-light);
+      border: 2px solid rgba(168, 85, 247, 0.5);
+    }
+
+    .btn-outline:hover {
+      background: rgba(168, 85, 247, 0.1);
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-img-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+      border: 1px solid var(--border);
+      aspect-ratio: 4/3;
+    }
+
+    .hero-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .floating-badge {
+      position: absolute;
+      background: var(--bg-card);
+      padding: 0.75rem 1.25rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .floating-badge.badge-1 { top: 10%; right: -30px; }
+    .floating-badge.badge-2 { bottom: 20%; left: -40px; }
+
+    @media (max-width: 900px) {
+      .hero-visual { order: -1; }
+      .floating-badge { display: none; }
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header .underline {
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+      border-radius: 2px;
+      margin: 0 auto 1rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    .about-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .about-card:hover {
+      border-color: rgba(168, 85, 247, 0.25);
+      box-shadow: 0 0 50px rgba(168, 85, 247, 0.06);
+    }
+
+    .about-card-img {
+      height: 160px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .about-card-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 0%, var(--bg-card) 100%);
+    }
+
+    .about-card:nth-child(1) .about-card-img {
+      background-image: url('https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=70');
+    }
+
+    .about-card:nth-child(2) .about-card-img {
+      background-image: url('https://images.unsplash.com/photo-1558611848-73f7eb4001a1?w=800&q=75');
+    }
+
+    .about-card-content {
+      padding: 2rem;
+    }
+
+    .about-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      color: var(--accent-light);
+    }
+
+    .about-card p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    .skill-tag {
+      background: rgba(168, 85, 247, 0.1);
+      color: var(--accent-light);
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid rgba(168, 85, 247, 0.2);
+      transition: all 0.2s;
+    }
+
+    .skill-tag:hover {
+      background: rgba(168, 85, 247, 0.2);
+      transform: translateY(-2px);
+      color: white;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .app-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .app-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(168, 85, 247, 0.3);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35), 0 0 50px rgba(168, 85, 247, 0.08);
+    }
+
+    .app-card-img {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-card-img::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.7) 100%);
+    }
+
+    .app-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .app-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 0.7rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      font-weight: 600;
+      z-index: 2;
+    }
+
+    .app-badge.owned {
+      background: rgba(34, 197, 94, 0.9);
+      color: white;
+    }
+
+    .app-badge.contributed {
+      background: rgba(59, 130, 246, 0.9);
+      color: white;
+    }
+
+    .app-card-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .app-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      flex: 1;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .app-card .link-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--accent-light);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: gap 0.2s;
+    }
+
+    .app-card:hover .link-text {
+      gap: 0.75rem;
+    }
+
+    .contact-section {
+      background: linear-gradient(180deg, transparent 0%, rgba(168, 85, 247, 0.04) 100%);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .contact-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.3s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .contact-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(168, 85, 247, 0.15);
+    }
+
+    .contact-item i {
+      font-size: 1.75rem;
+      color: var(--accent-light);
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-item span {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-item small {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer {
+      padding: 3rem 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-links a {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .social-links a:hover {
+      color: var(--accent-light);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    footer p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="bg-mesh"></div>
+
+  <nav id="nav">
+    <div class="container">
+      <span class="logo">Ahmed<span>.</span></span>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#apps">Apps</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-bg-img"></div>
+        <div class="hero-content">
+          <div>
+            <div class="hero-badge" data-aos="fade-right">
+              <i class="fab fa-android"></i>
+              Senior Android Developer
+            </div>
+            <h1 data-aos="fade-right" data-aos-delay="100">
+              Ahmed <span>Abdelsamed</span>
+            </h1>
+            <p class="hero-subtitle" data-aos="fade-right" data-aos-delay="200">
+              Building Android & iOS apps with Kotlin, KMP & best practices
+            </p>
+            <p class="hero-desc" data-aos="fade-right" data-aos-delay="300">
+              Strong experience in Clean Architecture, MVI & Jetpack Compose. Kotlin Multiplatform (KMP) for Android & iOS. Passionate about IoT & leveraging AI in development.
+            </p>
+            <div class="hero-cta" data-aos="fade-right" data-aos-delay="400">
+              <a href="#contact" class="btn btn-primary">
+                <i class="fas fa-paper-plane"></i>
+                Get in Touch
+              </a>
+              <a href="https://github.com/AHMEDABDELSAMED" target="_blank" rel="noopener" class="btn btn-outline">
+                <i class="fab fa-github"></i>
+                GitHub
+              </a>
+            </div>
+          </div>
+          <div class="hero-visual" data-aos="fade-left" data-aos-delay="200">
+            <div class="hero-img-wrap">
+              <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=75" alt="Code on screen" onerror="this.src='https://picsum.photos/seed/code/800/600'"/>
+            </div>
+            <div class="floating-badge badge-1">
+              <i class="fab fa-android" style="color: var(--accent-light);"></i>
+              Kotlin
+            </div>
+            <div class="floating-badge badge-2">
+              <i class="fas fa-bolt" style="color: var(--accent-warm);"></i>
+              Compose
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <h2>About Me</h2>
+        <div class="underline"></div>
+        <p>Passionate about development & building professional solutions</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="about-card-img"></div>
+          <div class="about-card-content">
+            <h3><i class="fas fa-mobile-alt"></i> Android & Cross-Platform</h3>
+            <p>
+              Android developer with strong experience building modern apps using Kotlin & best practices like Clean Architecture & MVI. I use Kotlin Multiplatform (KMP) to ship apps for both Android and iOS from a shared codebase. Tools include Coroutines, Flow, Paging & Room, plus polished UIs with XML & Jetpack Compose. I also integrate AI into development workflows to boost productivity and build smarter solutions.
+            </p>
+          </div>
+        </div>
+        <div class="about-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="about-card-img"></div>
+          <div class="about-card-content">
+            <h3><i class="fas fa-microchip"></i> IoT & Smart Devices</h3>
+            <p>
+              Beyond mobile apps, I'm passionate about IoT. I work on connecting apps with smart devices, handling live data & remote control, building integrated solutions that combine software and hardware effectively.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <h2>Tech Stack</h2>
+        <div class="underline"></div>
+        <p>Tools & technologies I work with daily</p>
+      </div>
+      <div class="skills-grid" data-aos="fade-up">
+        <span class="skill-tag">Kotlin</span>
+        <span class="skill-tag">KMP</span>
+        <span class="skill-tag">Clean Architecture</span>
+        <span class="skill-tag">MVI</span>
+        <span class="skill-tag">Jetpack Compose</span>
+        <span class="skill-tag">Coroutines</span>
+        <span class="skill-tag">Flow</span>
+        <span class="skill-tag">Room</span>
+        <span class="skill-tag">Paging</span>
+        <span class="skill-tag">REST APIs</span>
+        <span class="skill-tag">XML</span>
+        <span class="skill-tag">IoT</span>
+        <span class="skill-tag">AI Integration</span>
+        <span class="skill-tag">Git</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="apps">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <h2>Apps on Google Play</h2>
+        <div class="underline"></div>
+        <p>Real apps shipped to production</p>
+      </div>
+      <div class="apps-grid">
+        <a href="https://play.google.com/store/apps/details?id=com.mrhbaa.everymile" target="_blank" rel="noopener" class="app-card" data-aos="fade-up">
+          <div class="app-card-img" style="background-image: url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&q=70');"></div>
+          <span class="app-badge owned">My App</span>
+          <div class="app-card-body">
+            <h3>Every Mile</h3>
+            <p>Ride-hailing app for Libyan cities — pickup & drop-off, trip tracking, in-app payments, Arabic UI.</p>
+            <span class="link-text">View on Google Play <i class="fas fa-external-link-alt"></i></span>
+          </div>
+        </a>
+
+        <a href="https://play.google.com/store/apps/details?id=com.mrhbaa.every_mile_driver" target="_blank" rel="noopener" class="app-card" data-aos="fade-up" data-aos-delay="50">
+          <div class="app-card-img" style="background-image: url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&q=70');"></div>
+          <span class="app-badge owned">My App</span>
+          <div class="app-card-body">
+            <h3>Every Mile Driver</h3>
+            <p>Official driver app — accept trips, track earnings, flexible work across Libyan cities.</p>
+            <span class="link-text">View on Google Play <i class="fas fa-external-link-alt"></i></span>
+          </div>
+        </a>
+
+        <a href="https://play.google.com/store/apps/details?id=com.tawajood.albarqalkhareq" target="_blank" rel="noopener" class="app-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="app-card-img" style="background-image: url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=600&q=70');"></div>
+          <span class="app-badge owned">My App</span>
+          <div class="app-card-body">
+            <h3>Albarq Alkhareq</h3>
+            <p>Delivery driver attendance & performance tracking system for Saudi Arabia.</p>
+            <span class="link-text">View on Google Play <i class="fas fa-external-link-alt"></i></span>
+          </div>
+        </a>
+
+        <a href="https://play.google.com/store/apps/details?id=com.tawajood.maraa&hl=en" target="_blank" rel="noopener" class="app-card" data-aos="fade-up" data-aos-delay="150">
+          <div class="app-card-img" style="background-image: url('https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=600&q=70');"></div>
+          <span class="app-badge owned">My App</span>
+          <div class="app-card-body">
+            <h3>Al Majmaa</h3>
+            <p>Livestock & sheep marketplace in Saudi Arabia — listings, auctions, chat & ratings.</p>
+            <span class="link-text">View on Google Play <i class="fas fa-external-link-alt"></i></span>
+          </div>
+        </a>
+
+        <a href="https://play.google.com/store/apps/details?id=com.tawajood.maqha_alkotob&hl=en" target="_blank" rel="noopener" class="app-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="app-card-img" style="background-image: url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&q=70');"></div>
+          <span class="app-badge owned">My App</span>
+          <div class="app-card-body">
+            <h3>Book Cafe (مقهى الكتب)</h3>
+            <p>Paper books e-store — novels, self-development, history, philosophy & more.</p>
+            <span class="link-text">View on Google Play <i class="fas fa-external-link-alt"></i></span>
+          </div>
+        </a>
+
+        <a href="https://play.google.com/store/apps/details?id=com.tawajood.shinycarpet" target="_blank" rel="noopener" class="app-card" data-aos="fade-up" data-aos-delay="250">
+          <div class="app-card-img" style="background-image: url('https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=600&q=70');"></div>
+          <span class="app-badge contributed">Contributed</span>
+          <div class="app-card-body">
+            <h3>Shiny Carpet</h3>
+            <p>Professional carpet & blanket cleaning service in Saudi Arabia.</p>
+            <span class="link-text">View on Google Play <i class="fas fa-external-link-alt"></i></span>
+          </div>
+        </a>
+
+        <a href="https://play.google.com/store/apps/details?id=com.tawajood.aqrab_fany" target="_blank" rel="noopener" class="app-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="app-card-img" style="background-image: url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=70');"></div>
+          <span class="app-badge contributed">Contributed</span>
+          <div class="app-card-body">
+            <h3>Aqrab Fanni</h3>
+            <p>Find the nearest technician — plumber, electrician, insulation & more with real ratings.</p>
+            <span class="link-text">View on Google Play <i class="fas fa-external-link-alt"></i></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <h2>Get in Touch</h2>
+        <div class="underline"></div>
+        <p>Have a project or want to collaborate? Reach out</p>
+      </div>
+      <div class="contact-grid" data-aos="fade-up">
+        <a href="tel:+201017012853" class="contact-item">
+          <i class="fas fa-phone"></i>
+          <span>Call</span>
+          <small>+20 101 701 2853</small>
+        </a>
+        <a href="mailto:ahmedabdelsamed0001@gmail.com" class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <span>Email</span>
+          <small>ahmedabdelsamed0001@gmail.com</small>
+        </a>
+        <a href="https://wa.me/201017012853" target="_blank" rel="noopener" class="contact-item">
+          <i class="fab fa-whatsapp"></i>
+          <span>WhatsApp</span>
+          <small>Quick response</small>
+        </a>
+        <a href="https://github.com/AHMEDABDELSAMED" target="_blank" rel="noopener" class="contact-item">
+          <i class="fab fa-github"></i>
+          <span>GitHub</span>
+          <small>Open source projects</small>
+        </a>
+        <a href="https://www.hackerrank.com/profile/ahmedabdelsamed1" target="_blank" rel="noopener" class="contact-item">
+          <i class="fab fa-hackerrank"></i>
+          <span>HackerRank</span>
+          <small>Problem Solving • Java</small>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="social-links">
+        <a href="https://github.com/AHMEDABDELSAMED" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.hackerrank.com/profile/ahmedabdelsamed1" target="_blank" rel="noopener" title="HackerRank"><i class="fab fa-hackerrank"></i></a>
+        <a href="mailto:ahmedabdelsamed0001@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://wa.me/201017012853" target="_blank" rel="noopener" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <p>© 2026 Ahmed Abdelsamed — Senior Android Developer</p>
+      <p style="margin-top: 0.5rem; font-size: 0.85rem;">Built with ❤️ and code</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true, offset: 80 });
+    window.addEventListener('scroll', function() {
+      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>
